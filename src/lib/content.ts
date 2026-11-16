@@ -213,7 +213,7 @@ export const settingsContent = {
   footerBlurb:
     "Expressive maternity, newborn and family photographer in Hertfordshire, for families who feel it all",
   footerSeoLine:
-    "Story-led family, maternity and newborn photography in St Albans, Harpenden, Wheathampstead, Redbourn, Hertfordshire, London and further afield.",
+    "St Albans, Harpenden, Wheathampstead, Redbourn, Hertfordshire, London and further afield",
 };
 
 /** Used when Sanity has no session types yet. */

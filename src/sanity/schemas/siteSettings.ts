@@ -109,7 +109,8 @@ export default defineType({
       type: "text",
       rows: 2,
       group: "contact",
-      description: "The line naming the towns you cover — this one does real SEO work.",
+      description:
+        "Shown under \"Where I work\" — the towns you cover. This one does real SEO work.",
     }),
   ],
   preview: { prepare: () => ({ title: "Site settings" }) },
