@@ -230,7 +230,7 @@ export default async function SessionsPageRoute() {
                 <Label className="mb-3">{sessionsContent.voucherHeading}</Label>
                 <p className="text-base text-charcoal/85">{sessionsContent.voucherBody}</p>
                 <div className="mt-5">
-                  <TextLink href="/contact">{sessionsContent.voucherLink}</TextLink>
+                  <TextLink href="/gift-vouchers">{sessionsContent.voucherLink}</TextLink>
                 </div>
               </li>
             </ul>

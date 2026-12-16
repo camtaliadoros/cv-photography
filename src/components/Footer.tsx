@@ -92,6 +92,11 @@ export function Footer({
                   </a>
                 </li>
                 <li>
+                  <Link href="/gift-vouchers" className={linkClass}>
+                    Gift vouchers
+                  </Link>
+                </li>
+                <li>
                   <Link href="/privacy" className={linkClass}>
                     Privacy policy
                   </Link>

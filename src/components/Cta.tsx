@@ -97,6 +97,15 @@ function wrap(
       </a>
     );
   }
+  // Anything that isn't a page on this site (a checkout, a mailto, an anchor)
+  // is a plain link in the same tab.
+  if (!href.startsWith("/")) {
+    return (
+      <a href={href} className={classes}>
+        {content}
+      </a>
+    );
+  }
   return (
     <Link href={href} className={classes}>
       {content}

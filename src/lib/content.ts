@@ -257,3 +257,81 @@ export const defaultTestimonials = [
     name: "Alex Taliadoros",
   },
 ];
+
+export const giftVoucherContent = {
+  seoTitle: "Gift vouchers",
+  seoDescription:
+    "Give a family photo session in Harpenden and Hertfordshire. A relaxed session at home or somewhere they love, with a private gallery to choose favourites from. Valid for 12 months.",
+  heroEyebrow: "Gift vouchers",
+  heroHeading: "A gift they'll keep coming back to",
+  heroBody:
+    "A relaxed family session, at home or somewhere they love, and a gallery of real moments to look back on for years. Lovely for a new mum, a milestone birthday, or the grandparents who already have everything.",
+  heroCta: "Choose a voucher",
+  heroQuestion: "or ask me a question",
+  heroImageAlt: "A dad and his daughter laughing together",
+  previewLabel: "Gift voucher",
+  previewHeading: "A family photo session",
+  previewBody:
+    "At home or somewhere you love, with a private gallery to choose your favourites from.",
+  previewNote: "Sent as a PDF to print or forward, ready to give.",
+  fullLabel: "A full session",
+  fullPrice: "£200",
+  fullIncludes: [
+    "Up to two hours together, at home or somewhere they love",
+    "A private online gallery to choose from, within two weeks",
+    "Their five favourite images, hand-edited and ready to download",
+  ],
+  fullCta: "Buy this voucher",
+  anyLabel: "Any amount",
+  anyHeading: "You choose",
+  anyBody:
+    "Put any amount towards a session, extra images or prints. A thoughtful way to chip in together, or to add to a gift you've already planned.",
+  anyCta: "Choose an amount",
+  extrasLabel: "Add to a full session voucher",
+  extrasHeading: "Include more images, so there's nothing to choose later",
+  extrasBody:
+    "Add five more hand-edited images for £100, or every image from the gallery for £200. It'll be written on the voucher.",
+  extrasCta: "Add images to a voucher",
+  stepsEyebrow: "How it works",
+  stepsHeading: "Simple to give, easy to book",
+  steps: [
+    {
+      heading: "Buy online",
+      body: "Pay securely by card. You can add a name and a short message for the voucher at checkout.",
+    },
+    {
+      heading: "Receive your voucher",
+      body: "I'll email it to you as a PDF, usually within a day, ready to print or forward on.",
+    },
+    {
+      heading: "They book when it suits",
+      body: "Vouchers are valid for twelve months, so they can pick the season and the place.",
+    },
+  ],
+  detailsEyebrow: "Good to know",
+  detailsHeading: "The little details",
+  detailsImageAlt: "A baby and her big sister lying together, smiling",
+  details: [
+    {
+      question: "Can they choose more than five images?",
+      answer:
+        "Yes. Once their gallery arrives they can add more images, prints or albums if they'd like to. There's no pressure to.",
+    },
+    {
+      question: "Where can the session be?",
+      answer:
+        "At home, a favourite park, the woods, wherever feels like them. Travel is free within Hertfordshire and London.",
+    },
+    {
+      question: "How long is a voucher valid?",
+      answer:
+        "Twelve months from the date you buy it. They just quote the voucher number when they get in touch.",
+    },
+    {
+      question: "Is it for families only?",
+      answer: "Vouchers work for any of my sessions, including maternity and newborn.",
+    },
+  ],
+  closingHeading: "Not sure which to choose?",
+  closingBody: "Drop me a message and we'll work it out together.",
+};
