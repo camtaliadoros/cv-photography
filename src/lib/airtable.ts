@@ -9,9 +9,10 @@ type TableEnv =
   | "AIRTABLE_TABLE_ID"
   | "AIRTABLE_SUBSCRIBERS_TABLE_ID"
   | "AIRTABLE_POPUP_TABLE_ID"
-  | "AIRTABLE_CONSENT_TABLE_ID";
+  | "AIRTABLE_CONSENT_TABLE_ID"
+  | "AIRTABLE_GIFT_VOUCHERS_TABLE_ID";
 
-function config(tableEnv: TableEnv) {
+export function config(tableEnv: TableEnv) {
   const token = process.env.AIRTABLE_TOKEN;
   const baseId = process.env.AIRTABLE_BASE_ID;
   const tableId = process.env[tableEnv];

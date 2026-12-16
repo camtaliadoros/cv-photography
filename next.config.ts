@@ -9,6 +9,11 @@ const nextConfig: NextConfig = {
     // Sanity assets are immutable (the URL contains a content hash), so cache hard.
     minimumCacheTTL: 31536000,
   },
+  // The voucher PDF reads its fonts and photos from disk, which the build's
+  // file tracing can't see, so ship them with the webhook function.
+  outputFileTracingIncludes: {
+    "/api/stripe-webhook": ["./src/lib/vouchers/assets/**/*"],
+  },
   // Trim the response a little; photography pages ship a lot of markup.
   compress: true,
   poweredByHeader: false,
