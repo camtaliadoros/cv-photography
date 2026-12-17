@@ -127,7 +127,8 @@ export async function attachPdf(id: string, filename: string, pdf: Buffer): Prom
 export async function appendNote(record: VoucherRecord, note: string): Promise<void> {
   const existing = typeof record.fields[F.notes] === "string" ? record.fields[F.notes] : "";
   const stamped = `[${new Date().toISOString()}] ${note}`;
-  await updateVoucherRecord(record.id, {
-    [F.notes]: existing ? `${existing}\n${stamped}` : stamped,
-  });
+  const notes = existing ? `${existing}\n${stamped}` : stamped;
+  await updateVoucherRecord(record.id, { [F.notes]: notes });
+  // Keep the copy current, so a second note doesn't overwrite the first.
+  record.fields[F.notes] = notes;
 }

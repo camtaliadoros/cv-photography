@@ -24,10 +24,8 @@ export interface VoucherDetails {
 
 /** The design fits about 150 characters of message. */
 export const MESSAGE_MAX = 150;
-/** Stripe allows 255 characters in a text field; a name longer than this wouldn't fit the For row. */
-export const NAME_MAX = 30;
-
-const FULL_SESSION_INCLUDES = "Full session (2h, 5 hand-edited images)";
+/** Cam caps To and From at 40 characters in Stripe; this is the backstop. */
+export const NAME_MAX = 40;
 
 export function voucherKind(
   session: Pick<Stripe.Checkout.Session, "payment_link">,
@@ -63,27 +61,33 @@ export function buildVoucherDetails(
   };
 }
 
+/**
+ * What a full session voucher includes. Both extras together shouldn't be
+ * possible at checkout; if it happens the full gallery wins, as it covers the
+ * other, and the webhook leaves Cam a note.
+ */
+export function imagesIncluded(v: Pick<VoucherDetails, "extras">): "5" | "10" | "full" {
+  if (v.extras.includes("fullGallery")) return "full";
+  if (v.extras.includes("fiveExtra")) return "10";
+  return "5";
+}
+
+export function hasBothExtras(v: Pick<VoucherDetails, "extras">): boolean {
+  return v.extras.includes("fullGallery") && v.extras.includes("fiveExtra");
+}
+
 /** The Airtable "Includes" text. */
 export function includesText(v: VoucherDetails): string {
   if (v.kind === "anyAmount") return `${formatPounds(v.amountPaid)} towards a session`;
-  const extras = v.extras.map((e) => (e === "fiveExtra" ? " + 5 extra images" : " + full gallery"));
-  return FULL_SESSION_INCLUDES + extras.join("");
+  const images = imagesIncluded(v);
+  return images === "full" ? "Full session + full gallery" : `Full session + ${images} images`;
 }
 
-/** The voucher's Includes row, or undefined when the row should be left out. */
-export function voucherIncludesRow(v: VoucherDetails): string | undefined {
-  if (v.kind === "anyAmount") return `${formatPounds(v.amountPaid)} towards a session`;
-  if (v.extras.length === 0) return undefined;
-  const words = v.extras.map((e) => (e === "fiveExtra" ? "5 extra images" : "Full gallery"));
-  return words.join(" and ");
-}
-
-/** The voucher's For row: "Sophie, from Mum and Dad", "Sophie" or "From Mum and Dad". */
-export function voucherForRow(v: Pick<VoucherDetails, "to" | "from">): string | undefined {
-  if (v.to && v.from) return `${v.to}, from ${v.from}`;
-  if (v.to) return v.to;
-  if (v.from) return `From ${v.from}`;
-  return undefined;
+/** The second bullet on a session voucher. */
+export function voucherImagesLine(v: Pick<VoucherDetails, "extras">): string {
+  const images = imagesIncluded(v);
+  if (images === "full") return "Your full gallery, every image hand-edited";
+  return `${images} hand-edited images, chosen from your private gallery`;
 }
 
 export function voucherNumber(seq: number): string {

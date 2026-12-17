@@ -12,10 +12,11 @@ import { sendFailureAlert, sendVoucherEmail } from "@/lib/vouchers/email";
 import { renderVoucherPdf } from "@/lib/vouchers/pdf";
 import {
   buildVoucherDetails,
+  formatPounds,
+  hasBothExtras,
   monthYear,
   voucherFileName,
-  voucherForRow,
-  voucherIncludesRow,
+  voucherImagesLine,
   voucherKind,
   voucherNumber,
 } from "@/lib/vouchers/voucher";
@@ -99,13 +100,25 @@ export async function POST(req: NextRequest) {
     if (typeof seq !== "number") throw new Error(`the record has no ${F.seq} number`);
     await updateVoucherRecord(record.id, { [F.number]: number });
 
+    if (hasBothExtras(details)) {
+      // Checkout shouldn't allow this; the voucher shows the full gallery.
+      await appendNote(
+        record,
+        "Bought both Extra 5 images and Full gallery. The voucher shows the full gallery: check whether a refund is due.",
+      ).catch((e) => console.error("Stripe webhook: couldn't write the both-extras note:", e));
+    }
+
     step = "making the PDF";
     const pdf = await renderVoucherPdf({
       voucherNumber: number,
       validUntil,
-      forRow: voucherForRow(details),
-      includesRow: voucherIncludesRow(details),
+      to: details.to,
+      from: details.from,
       message: details.message,
+      gift:
+        details.kind === "anyAmount"
+          ? { kind: "anyAmount", amount: formatPounds(details.amountPaid) }
+          : { kind: "session", imagesLine: voucherImagesLine(details) },
     });
 
     step = "emailing the buyer";
