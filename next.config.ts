@@ -14,6 +14,10 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/api/stripe-webhook": ["./src/lib/vouchers/assets/**/*"],
   },
+  // Load the PDF libraries from node_modules rather than bundling them.
+  // Bundled, their Unicode data files land in .next/server/assets, which the
+  // Netlify plugin doesn't ship, and the webhook crashes as it loads.
+  serverExternalPackages: ["@react-pdf/renderer", "fontkit"],
   // Trim the response a little; photography pages ship a lot of markup.
   compress: true,
   poweredByHeader: false,
