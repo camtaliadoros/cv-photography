@@ -8,7 +8,7 @@ import {
   findBySession,
   updateVoucherRecord,
 } from "@/lib/vouchers/airtable";
-import { sendFailureAlert, sendVoucherEmail } from "@/lib/vouchers/email";
+import { sendBothExtrasAlert, sendFailureAlert, sendVoucherEmail } from "@/lib/vouchers/email";
 import { renderVoucherPdf } from "@/lib/vouchers/pdf";
 import {
   buildVoucherDetails,
@@ -106,6 +106,9 @@ export async function POST(req: NextRequest) {
         record,
         "Bought both Extra 5 images and Full gallery. The voucher shows the full gallery: check whether a refund is due.",
       ).catch((e) => console.error("Stripe webhook: couldn't write the both-extras note:", e));
+      await sendBothExtrasAlert(details, number).catch((e) =>
+        console.error("Stripe webhook: couldn't send the both-extras alert:", e),
+      );
     }
 
     step = "making the PDF";

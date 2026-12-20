@@ -88,6 +88,30 @@ export async function sendFailureAlert(
   if (error) throw new Error(`Resend: ${JSON.stringify(error)}`);
 }
 
+/**
+ * Tells Cam a buyer paid for both Extra 5 images and Full gallery. The
+ * voucher went out as normal, showing the full gallery; the extra 5 images
+ * are probably due back as a refund.
+ */
+export async function sendBothExtrasAlert(details: VoucherDetails, voucherNumber: string) {
+  const lines = [
+    `Voucher ${voucherNumber} was bought with both Extra 5 images and Full gallery.`,
+    "",
+    "The voucher was sent as normal and shows the full gallery, which already includes every image. Check whether a refund for the extra 5 images is due.",
+    "",
+    `Buyer: ${details.buyerName} <${details.buyerEmail}>`,
+    `Paid: ${formatPounds(details.amountPaid)}`,
+    `Stripe session: ${details.sessionId}`,
+  ];
+  const { error } = await resend().emails.send({
+    from: FROM(),
+    to: NOTIFY(),
+    subject: `Voucher ${voucherNumber}: both Extra 5 images and Full gallery bought`,
+    text: lines.join("\n"),
+  });
+  if (error) throw new Error(`Resend: ${JSON.stringify(error)}`);
+}
+
 function voucherHtml(name: string, voucherNumber: string, validUntil: string): string {
   const body =
     "font-family:'Lato',Helvetica,Arial,sans-serif; font-size:16px; line-height:1.7; color:#2a3527;";
