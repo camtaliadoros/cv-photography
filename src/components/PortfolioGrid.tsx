@@ -82,7 +82,10 @@ export function PortfolioGrid({
             <IntrinsicPhoto
               photo={item.image}
               sizes="(max-width: 768px) 100vw, 290px"
-              priority={index < 4}
+              // CSS columns fill top to bottom, so only the first couple of items are
+              // reliably on screen at load: one column on phones, the top of the
+              // first column on desktop.
+              priority={index < 2}
               className="h-auto w-full transition-opacity duration-[240ms] hover:opacity-[.86]"
             />
           </button>

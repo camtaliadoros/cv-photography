@@ -4,7 +4,7 @@ import { parseBody } from "next-sanity/webhook";
 
 /**
  * Called by a Sanity webhook whenever a document is published, so edits in
- * the Studio show on the site straight away instead of after the hourly
+ * the Studio show on the site straight away instead of after the daily
  * cache refresh. Every sanityFetch is tagged with the document types it
  * reads, so purging the published document's type refreshes exactly the
  * pages that use it.
