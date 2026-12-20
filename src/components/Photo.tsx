@@ -13,6 +13,11 @@ interface PhotoProps {
   className?: string;
   /** Overrides the alt text stored in Sanity. Pass "" for decorative repeats. */
   alt?: string;
+  /**
+   * Compression quality, 1–100 (default 75). Must be listed in
+   * images.qualities in next.config.ts.
+   */
+  quality?: number;
 }
 
 /**
@@ -23,7 +28,7 @@ interface PhotoProps {
  * establishes its own size — the design crops photographs to fixed ratios
  * rather than letting them dictate layout.
  */
-export function Photo({ photo, sizes, priority, className, alt }: PhotoProps) {
+export function Photo({ photo, sizes, priority, className, alt, quality }: PhotoProps) {
   if (!photo?.asset) return null;
 
   const src = urlFor(photo).url();
@@ -34,6 +39,7 @@ export function Photo({ photo, sizes, priority, className, alt }: PhotoProps) {
       alt={alt ?? photo.alt ?? ""}
       fill
       sizes={sizes}
+      quality={quality}
       priority={priority}
       // Below-the-fold photographs shouldn't compete with the hero for bandwidth.
       loading={priority ? undefined : "lazy"}
@@ -54,6 +60,7 @@ export function IntrinsicPhoto({
   priority,
   className,
   alt,
+  quality,
 }: PhotoProps) {
   if (!photo?.asset) return null;
 
@@ -67,6 +74,7 @@ export function IntrinsicPhoto({
       width={width}
       height={height}
       sizes={sizes}
+      quality={quality}
       priority={priority}
       loading={priority ? undefined : "lazy"}
       placeholder={photo.lqip ? "blur" : undefined}
@@ -88,6 +96,7 @@ export function ArtDirectedPhoto({
   sizes,
   priority,
   className,
+  quality,
 }: PhotoProps & { portrait?: SanityPhoto }) {
   if (!photo?.asset || !portrait?.asset) {
     return (
@@ -96,6 +105,7 @@ export function ArtDirectedPhoto({
         sizes={sizes}
         priority={priority}
         className={className}
+        quality={quality}
       />
     );
   }
@@ -106,6 +116,7 @@ export function ArtDirectedPhoto({
     sizes,
     // getImageProps runs here on the server, so the loader can go straight in.
     loader: sanityLoader,
+    quality,
     className: className ?? "h-auto w-full",
     loading: priority ? ("eager" as const) : ("lazy" as const),
     fetchPriority: priority ? ("high" as const) : undefined,
