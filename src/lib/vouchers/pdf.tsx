@@ -27,7 +27,10 @@ export interface VoucherPdfData {
   voucherNumber: string;
   /** "December 2027" */
   validUntil: string;
-  /** Who it's for. Empty reads "A gift for you". */
+  /**
+   * Who it's for. Empty reads "A gift for you", unless From and Message are
+   * empty too: then the whole personal section is left out.
+   */
   to?: string;
   /** Leaves the "With love from" line out when empty. */
   from?: string;
@@ -399,6 +402,7 @@ const SMALL_PRINT = [
 export function VoucherDocument({ data }: { data: VoucherPdfData }) {
   const fitted = fitText(data);
   const { gift } = data;
+  const personal = [data.to, data.from, data.message].some((v) => v?.trim());
   return (
     <Document
       title={`Gift voucher ${data.voucherNumber}`}
@@ -411,26 +415,30 @@ export function VoucherDocument({ data }: { data: VoucherPdfData }) {
           <Image src={PHOTO[gift.kind]} style={s.photo} />
 
           <View style={s.card}>
-            <Text style={s.eyebrow}>A gift for</Text>
-            <Text
-              style={[
-                s.heading,
-                {
-                  fontSize: px(fitted.heading.size),
-                  letterSpacing: px(fitted.heading.size * HEADING.tracking),
-                },
-              ]}
-            >
-              {fitted.heading.lines.join("\n")}
-            </Text>
-            {fitted.message && (
-              <Text style={fitted.message.compact ? [s.message, s.messageCompact] : s.message}>
-                {fitted.message.lines.join("\n")}
-              </Text>
-            )}
-            {fitted.fromLines && <Text style={s.from}>{fitted.fromLines.join("\n")}</Text>}
+            {personal && (
+              <>
+                <Text style={s.eyebrow}>A gift for</Text>
+                <Text
+                  style={[
+                    s.heading,
+                    {
+                      fontSize: px(fitted.heading.size),
+                      letterSpacing: px(fitted.heading.size * HEADING.tracking),
+                    },
+                  ]}
+                >
+                  {fitted.heading.lines.join("\n")}
+                </Text>
+                {fitted.message && (
+                  <Text style={fitted.message.compact ? [s.message, s.messageCompact] : s.message}>
+                    {fitted.message.lines.join("\n")}
+                  </Text>
+                )}
+                {fitted.fromLines && <Text style={s.from}>{fitted.fromLines.join("\n")}</Text>}
 
-            <View style={s.divider} />
+                <View style={s.divider} />
+              </>
+            )}
             <Text style={s.eyebrow}>Your gift</Text>
             {gift.kind === "session" ? (
               <>
