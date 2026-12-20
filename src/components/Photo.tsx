@@ -1,5 +1,7 @@
-import Image, { getImageProps } from "next/image";
+import { getImageProps } from "next/image";
 import { urlFor } from "@/sanity/lib/image";
+import { sanityLoader } from "@/sanity/lib/image-loader";
+import { SanityImage } from "./SanityImage";
 import type { SanityPhoto } from "@/sanity/lib/types";
 
 interface PhotoProps {
@@ -14,7 +16,8 @@ interface PhotoProps {
 }
 
 /**
- * Renders a Sanity photograph through next/image.
+ * Renders a Sanity photograph through next/image, sized by Sanity's CDN
+ * (see sanityLoader) rather than the /_next/image optimiser.
  *
  * Uses `fill`, so every caller must position it inside a container that
  * establishes its own size — the design crops photographs to fixed ratios
@@ -23,10 +26,10 @@ interface PhotoProps {
 export function Photo({ photo, sizes, priority, className, alt }: PhotoProps) {
   if (!photo?.asset) return null;
 
-  const src = urlFor(photo).auto("format").url();
+  const src = urlFor(photo).url();
 
   return (
-    <Image
+    <SanityImage
       src={src}
       alt={alt ?? photo.alt ?? ""}
       fill
@@ -58,8 +61,8 @@ export function IntrinsicPhoto({
   const height = photo.dimensions?.height ?? 2000;
 
   return (
-    <Image
-      src={urlFor(photo).auto("format").url()}
+    <SanityImage
+      src={urlFor(photo).url()}
       alt={alt ?? photo.alt ?? ""}
       width={width}
       height={height}
@@ -101,20 +104,22 @@ export function ArtDirectedPhoto({
   // would fetch the landscape photograph on phones too.
   const common = {
     sizes,
+    // getImageProps runs here on the server, so the loader can go straight in.
+    loader: sanityLoader,
     className: className ?? "h-auto w-full",
     loading: priority ? ("eager" as const) : ("lazy" as const),
     fetchPriority: priority ? ("high" as const) : undefined,
   };
   const tall = getImageProps({
     ...common,
-    src: urlFor(portrait).auto("format").url(),
+    src: urlFor(portrait).url(),
     alt: portrait.alt ?? "",
     width: portrait.dimensions?.width ?? 1600,
     height: portrait.dimensions?.height ?? 2000,
   }).props;
   const { props } = getImageProps({
     ...common,
-    src: urlFor(photo).auto("format").url(),
+    src: urlFor(photo).url(),
     alt: photo.alt ?? "",
     width: photo.dimensions?.width ?? 2000,
     height: photo.dimensions?.height ?? 1333,
