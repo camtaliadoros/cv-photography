@@ -55,6 +55,9 @@ export default async function HomePageRoute() {
             portrait={page.heroImageMobile}
             sizes="100vw"
             priority
+            // The page's largest image and the main thing PageSpeed times. At
+            // 65, Sanity's AVIF is about 25% smaller than at the default 75.
+            quality={65}
             className="block h-auto w-full"
           />
         </section>

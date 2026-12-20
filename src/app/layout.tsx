@@ -98,6 +98,15 @@ export default async function RootLayout({
 
   return (
     <html lang="en-GB" className={`${lora.variable} ${lato.variable}`}>
+      <head>
+        {/*
+          Every photograph comes from Sanity's CDN, a second origin. Opening
+          the connection while the HTML is still arriving takes the DNS and TLS
+          setup off the hero photograph's load time. A plain tag rather than
+          ReactDOM.preconnect(), which didn't reach the server-rendered HTML.
+        */}
+        <link rel="preconnect" href="https://cdn.sanity.io" />
+      </head>
       <body>
         <a
           href="#main"

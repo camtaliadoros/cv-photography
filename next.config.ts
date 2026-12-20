@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     // Sanity assets are immutable (the URL contains a content hash), so cache hard.
     minimumCacheTTL: 31536000,
+    // 65 is the home hero (see the home page); 75 is everything else.
+    qualities: [65, 75],
   },
   // The voucher PDF reads its fonts and photos from disk, which the build's
   // file tracing can't see, so ship them with the webhook function.
