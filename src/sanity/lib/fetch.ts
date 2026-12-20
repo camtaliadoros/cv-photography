@@ -2,8 +2,11 @@ import { client } from "./client";
 
 /**
  * All content on this site changes rarely and is read on every request, so
- * everything is cached and revalidated on a timer rather than fetched fresh.
- * Tagged so a webhook can purge a single type without flushing the whole site.
+ * everything is cached rather than fetched fresh. Tagged so the Sanity publish
+ * webhook (api/revalidate) can purge a single type straight away; the daily
+ * timer is only a backstop in case a webhook call is missed. Each timed
+ * refresh makes the next visitor wait while the page rebuilds, so it stays
+ * long.
  */
 export async function sanityFetch<T>(
   query: string,
@@ -12,7 +15,7 @@ export async function sanityFetch<T>(
 ): Promise<T | null> {
   try {
     return await client.fetch<T>(query, params, {
-      next: { revalidate: 3600, tags },
+      next: { revalidate: 86400, tags },
     });
   } catch (error) {
     // A CMS outage should degrade the page, not take the site down. Pages

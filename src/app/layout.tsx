@@ -16,6 +16,11 @@ const lora = Lora({
   style: ["normal", "italic"],
   variable: "--font-lora",
   display: "swap",
+  // Not preloaded: preloads compete with the hero photograph for bandwidth on
+  // phones, and preloading would fetch the italic on every page though only a
+  // few use it. The browser fetches each face once a page actually needs it,
+  // and the size-matched fallback stops headings shifting when it arrives.
+  preload: false,
 });
 
 // 700 is only for <strong> inside body copy.
